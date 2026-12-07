@@ -2,13 +2,17 @@
   <ul class="list-group">
     <li class="list-group-item">
  <div class="row">
-    <div class="col-3">
+    <div class="col-3 text-center">
       <img class="img-fluid rounded-circle" [src]="user.avatar" [alt]="user.firstName">
+      <button class="btn btn-info" (click)="onMoreInfo(user.firstName, user.company )">More Info</button>
     </div>
     <div class="col-9">
       <h2>{{ user.firstName }} {{ user.lastName }}</h2>
       <p>Date of Birth : <span [innerHTML]="user.dob"></span> </p>
       <p>Income : <span [innerText]="user.income"></span></p>
+      <p>Total Votes : {{ user.votes}} </p>
+      <input type="number" [(ngModel)]="user.votes">
+
     </div>
   </div>
     </li>
