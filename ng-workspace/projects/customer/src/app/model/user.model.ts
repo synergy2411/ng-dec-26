@@ -1,4 +1,4 @@
-import { Comment } from './comment.model';
+import { IComment } from './comment.model';
 
 export interface IUser {
   firstName: string;
@@ -9,5 +9,5 @@ export interface IUser {
   votes: number;
   company: string;
   avatar: string;
-  comments: Comment[];
+  comments: IComment[];
 }

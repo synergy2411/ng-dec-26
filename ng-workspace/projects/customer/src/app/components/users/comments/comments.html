@@ -10,7 +10,25 @@
   <br />
   @switch (tab) {
     @case (1) {
-      <h6>Comments coming soon...</h6>
+      @if (comments()?.length === 0) {
+        <strong>Be the first to comment for this user.</strong>
+      } @else {
+        <ul class="list-group">
+          @for (comment of comments(); track $index) {
+            <li class="list-group-item">
+              <figure>
+                <strong>Stars : {{ comment.stars }}</strong>
+                <blockquote class="blockquote">
+                  {{ comment.body }}
+                </blockquote>
+                <figcaption>
+                  <cite> {{ comment.author }} </cite>
+                </figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+      }
     }
     @case (2) {
       <h6>Comment Form coming soon...</h6>

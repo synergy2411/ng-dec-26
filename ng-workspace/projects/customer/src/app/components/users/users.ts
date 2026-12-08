@@ -5,10 +5,11 @@ import { IUser } from '../../model/user.model';
 import { UserImage } from './user-image/user-image';
 import { USERDATA } from '../../model/mocks';
 import { Comments } from './comments/comments';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-users',
-  imports: [FormsModule, UserInfo, UserImage, Comments],
+  imports: [FormsModule, UserInfo, UserImage, Comments, CommonModule],
   templateUrl: './users.html',
   styleUrl: './users.css',
   // encapsulation : ViewEncapsulation.ShadowDom

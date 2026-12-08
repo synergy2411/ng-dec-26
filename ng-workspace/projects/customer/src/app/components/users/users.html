@@ -16,7 +16,8 @@
         </div>
 
         <!-- Comment Section -->
-        <app-comments></app-comments>
+        <!-- JSON USER : {{ user | json }} -->
+        <app-comments [comments]="user.comments"></app-comments>
       </li>
     }
   </ul>

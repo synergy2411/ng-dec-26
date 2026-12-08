@@ -1,4 +1,4 @@
-export interface Comment {
+export interface IComment {
   stars: number;
   body: string;
   author: string;
