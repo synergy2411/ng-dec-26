@@ -1,6 +1,11 @@
 <h2>Hello Again!!!!</h2>
 
 <hr />
-<app-signal></app-signal>
+<input type="text" [(ngModel)]="title" />
 
-<app-users></app-users>
+<button (click)="toggle = !toggle" class="btn btn-primary">Toggle</button>
+
+<app-life-cycle [title]="title" *ngIf="toggle"></app-life-cycle>
+<!-- <app-signal></app-signal>
+
+<app-users></app-users> -->
