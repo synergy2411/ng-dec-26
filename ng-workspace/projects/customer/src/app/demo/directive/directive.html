@@ -1,7 +1,58 @@
 <div class="container">
+  <h2>Structural Directives</h2>
+
+  <ul class="list-group">
+    @for (
+      todo of todoCollection;
+      track $index;
+      let index = $index;
+      let first = $first;
+      let last = $last;
+      let even = $even;
+      let odd = $odd;
+      let count = $count
+    ) {
+      <li class="list-group-item mb-2" [ngClass]="{ feature: first }">
+        {{ index + 1 }}. {{ todo.label }} <span class="float-end">{{ todo.status }}</span>
+      </li>
+    }
+  </ul>
+
+  <button (click)="role = 'EDITOR'" class="btn btn-secondary">Change Role</button>
+
+  @if (role === 'ADMIN') {
+    <p>Show details related to Admin</p>
+  } @else {
+    <p>Read only mode</p>
+  }
+
+  <br />
+  @switch (role) {
+    @case ('ADMIN') {
+      <p>ADMIN Matched</p>
+    }
+    @case ('EDITOR') {
+      <p>Editor Match</p>
+    }
+    @default {
+      <p>No Item Matched</p>
+    }
+  }
+
   <h2>Attribute Directive Example</h2>
+  <h4>ngStyle Directive</h4>
   <p [ngStyle]="dynamicStyle" (mouseenter)="onMouseEnter()">
     Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim expedita ad dignissimos quas
     officia similique necessitatibus fugiat deserunt debitis ut.
   </p>
+  <button class="btn btn-dark" (click)="darkTheme()">Dark</button>
+  <button class="btn btn-secondary" (click)="lightTheme()">Light</button>
+
+  <h4>ngClass Directive</h4>
+  <p [ngClass]="dynamicClass">
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus dolor explicabo nobis quidem
+    repellat ipsa, ut magni exercitationem eligendi? Consequuntur!
+  </p>
+
+  <button class="btn btn-primary" (click)="toggleClass()">Toggle Class</button>
 </div>
