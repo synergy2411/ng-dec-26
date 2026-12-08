@@ -4,10 +4,11 @@ import { Signal } from './demo/signal/signal';
 import { LifeCycle } from './demo/life-cycle/life-cycle';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Directive } from './demo/directive/directive';
 
 @Component({
   selector: 'app-root',
-  imports: [Users, Signal, LifeCycle, FormsModule, CommonModule],
+  imports: [Directive, Users, Signal, LifeCycle, FormsModule, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation : ViewEncapsulation.None
