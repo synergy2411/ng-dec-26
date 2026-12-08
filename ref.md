@@ -53,6 +53,7 @@ MERN : MongoDB, Express, React, Node
 #### Generating Angular Building Blocks
 
 - ng generate component path/to/component
+- ng g c demo/signal --project=customer
 
 ### Sematic Versioning (semver.org)
 
@@ -77,3 +78,13 @@ Comp B - None
 ### Bootstrap installation
 
 - npm install bootstrap@5
+
+ZoneJS
+
+### Signals : Writable, Computed, Effects
+
+### Nested Component Communication
+
+### Component Life Cycle
+
+### Directives
