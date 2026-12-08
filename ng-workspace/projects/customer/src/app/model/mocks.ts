@@ -20,7 +20,7 @@ export const USERDATA: IUser[] = [
     isWorking: false,
     income: 0,
     avatar:
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz0S2Al1ZK-vem8kOtOkTH67NEpfczw5KACL3EuYlD6ZLSU8K9CPSr3w69&s=10',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg/250px-Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail',
     votes: 190,
   },
   {
@@ -30,8 +30,7 @@ export const USERDATA: IUser[] = [
     company: 'World Wide Web',
     isWorking: true,
     income: 80,
-    avatar:
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz0S2Al1ZK-vem8kOtOkTH67NEpfczw5KACL3EuYlD6ZLSU8K9CPSr3w69&s=10',
+    avatar: 'https://cdn.britannica.com/94/123894-050-53EC378E/Tim-Berners-Lee-2005.jpg',
     votes: 90,
   },
 ];

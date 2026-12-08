@@ -1,18 +1,23 @@
 <div class="container">
   <ul class="list-group">
-    <li class="list-group-item">
-      <div class="row">
-        <div class="col-3 text-center">
-          <app-user-image [user]="user" (childEvent)="onMoreInfo($event)"></app-user-image>
+    @for (user of users; track $index) {
+      <li class="list-group-item mb-4">
+        <div class="row mb-3">
+          <div class="col-3 text-center">
+            <app-user-image [user]="user" (childEvent)="onMoreInfo($event)"></app-user-image>
+          </div>
+          <div class="col-9">
+            <app-user-info [user]="user">
+              <h5>Header information</h5>
+              <main>Main Content</main>
+              <footer>Footer Information</footer>
+            </app-user-info>
+          </div>
         </div>
-        <div class="col-9">
-          <app-user-info [user]="user">
-            <h5>Header information</h5>
-            <main>Main Content</main>
-            <footer>Footer Information</footer>
-          </app-user-info>
-        </div>
-      </div>
-    </li>
+
+        <!-- Comment Section -->
+        <app-comments></app-comments>
+      </li>
+    }
   </ul>
 </div>

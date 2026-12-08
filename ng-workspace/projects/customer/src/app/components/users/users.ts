@@ -4,19 +4,20 @@ import { UserInfo } from './user-info/user-info';
 import { IUser } from '../../model/user.model';
 import { UserImage } from './user-image/user-image';
 import { USERDATA } from '../../model/mocks';
+import { Comments } from './comments/comments';
 
 @Component({
   selector: 'app-users',
-  imports: [FormsModule, UserInfo, UserImage],
+  imports: [FormsModule, UserInfo, UserImage, Comments],
   templateUrl: './users.html',
   styleUrl: './users.css',
   // encapsulation : ViewEncapsulation.ShadowDom
 })
 export class Users implements OnInit, OnDestroy {
-  user!: IUser;
+  users!: IUser[];
 
   ngOnInit(): void {
-    this.user = USERDATA;
+    this.users = USERDATA;
   }
 
   onMoreInfo(usr: IUser) {
@@ -24,15 +25,6 @@ export class Users implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.user = {
-      firstName: '',
-      lastName: '',
-      dob: new Date(),
-      company: '',
-      avatar: '',
-      isWorking: false,
-      income: 0,
-      votes: 0,
-    };
+    this.users = [];
   }
 }
