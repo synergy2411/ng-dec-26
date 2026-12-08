@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UserInfo } from './user-info/user-info';
 import { IUser } from '../../model/user.model';
+import { UserImage } from './user-image/user-image';
 
 @Component({
   selector: 'app-users',
-  imports: [FormsModule, UserInfo],
+  imports: [FormsModule, UserInfo, UserImage],
   templateUrl: './users.html',
   styleUrl: './users.css',
   // encapsulation : ViewEncapsulation.ShadowDom
@@ -23,7 +24,7 @@ export class Users {
     votes: 120,
   };
 
-  onMoreInfo(userName: string, userCompany: string) {
-    alert(`Mr. ${userName} is working with ${userCompany}.`);
+  onMoreInfo(usr: IUser) {
+    alert(`Mr. ${usr.firstName} is working with ${usr.company}.`);
   }
 }
