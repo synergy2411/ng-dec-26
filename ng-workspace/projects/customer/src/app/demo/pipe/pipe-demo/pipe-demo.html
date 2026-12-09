@@ -1,0 +1,10 @@
+<h2>Pipe Demo Component</h2>
+
+<h3>Product Title : {{ product.title | titlecase }}</h3>
+<h3>Product Price : {{ product.price | currency: 'EUR' }}</h3>
+<h3>Launch Date : {{ product.launchDate | date: 'dd-MM-yyyy' }}</h3>
+<h3>Available Qty : {{ product.qty | number: '5.2-4' }}</h3>
+<h3>JSON Format: {{ product | json }}</h3>
+<h3>Percent Pipe : {{ product.marketShare | percent }}</h3>
+<h3>Countries : {{ product.availableCountries | slice: 2 : -1 }}</h3>
+<h3>Async Pipe :{{ promise | async }}</h3>
