@@ -1,10 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { CountryCodePipe } from '../country-code-pipe';
+import { ReversePipe } from '../reverse-pipe';
+import { FilterPipe } from '../filter-pipe';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-pipe-demo',
-  imports: [CommonModule, CountryCodePipe],
+  imports: [FormsModule, CommonModule, CountryCodePipe, ReversePipe, FilterPipe],
   templateUrl: './pipe-demo.html',
   styleUrl: './pipe-demo.css',
 })
@@ -23,4 +26,17 @@ export class PipeDemo {
   });
 
   contactNumber = 9876543210;
+
+  todoCollection = [
+    { label: 'shopping', status: 'pending' },
+    { label: 'planting', status: 'completed' },
+    { label: 'insurance', status: 'pending' },
+    { label: 'grocery', status: 'completed' },
+  ];
+
+  filteredStatus = '';
+
+  addTodo() {
+    this.todoCollection.push({ label: 'New Item', status: 'pending' });
+  }
 }
