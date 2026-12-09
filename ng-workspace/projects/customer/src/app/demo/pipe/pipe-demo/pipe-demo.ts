@@ -38,5 +38,6 @@ export class PipeDemo {
 
   addTodo() {
     this.todoCollection.push({ label: 'New Item', status: 'pending' });
+    // this.todoCollection = [{ label: 'New Item', status: 'pending' }, ...this.todoCollection];
   }
 }

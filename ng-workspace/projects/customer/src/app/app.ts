@@ -3,10 +3,11 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Users } from './components/users/users';
 import { PipeDemo } from './demo/pipe/pipe-demo/pipe-demo';
+import { Login } from './components/auth/login/login';
 
 @Component({
   selector: 'app-root',
-  imports: [Users, FormsModule, CommonModule, PipeDemo],
+  imports: [Users, FormsModule, CommonModule, PipeDemo, Login],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation : ViewEncapsulation.None

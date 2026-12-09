@@ -8,9 +8,11 @@ interface ITodo {
 
 @Pipe({
   name: 'filter',
+  // pure: false,
 })
 export class FilterPipe implements PipeTransform {
   transform(value: ITodo[], filteredStatus: string) {
+    console.log('[TRANSFORM TRIGGERED]');
     if (value.length === 0 || filteredStatus === '') {
       return value;
     }

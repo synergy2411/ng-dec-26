@@ -19,12 +19,12 @@
   <br />
   <ul class="list-group">
     @for (todo of todoCollection | filter: filteredStatus; track $index) {
-      <li class="list-group-item">{{ todo.label }} - {{ todo.status }}</li>
+      <li class="list-group-item mb-3">{{ todo.label }} - {{ todo.status }}</li>
     }
   </ul>
 
   <hr />
-  <h3>Product Title : {{ product.title | titlecase }}</h3>
+  <h3>Product Title : {{ product.title | uppercase | titlecase | lowercase }}</h3>
   <h3>Product Price : {{ product.price | currency: 'EUR' }}</h3>
   <h3>Launch Date : {{ product.launchDate | date: 'dd-MM-yyyy' }}</h3>
   <h3>Available Qty : {{ product.qty | number: '5.2-4' }}</h3>
