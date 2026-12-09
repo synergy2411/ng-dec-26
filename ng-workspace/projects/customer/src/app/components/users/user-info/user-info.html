@@ -9,6 +9,15 @@
   <p>Not working now.</p>
 }
 
+<!-- <p *ngIf="user().isWorking; else elseTpl">Income : <span [innerText]="user().income"></span></p> -->
+
+<!-- <ng-template #elseTpl>Not Working template</ng-template> -->
+
 <p>Total Votes : {{ user().votes }}</p>
 <input type="number" [(ngModel)]="user().votes" />
 <!-- <ng-content select="footer"></ng-content> -->
+<br />
+<br />
+<button *appHasRole="'ADMIN'" class="btn btn-sm btn-outline-danger">Delete</button>
+
+<!-- <ng-template #notAdminTpl>User is NOT Admin.</ng-template> -->

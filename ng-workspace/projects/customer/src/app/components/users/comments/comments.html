@@ -16,8 +16,8 @@
         <ul class="list-group">
           @for (comment of comments(); track $index) {
             <li class="list-group-item">
+              <strong>Stars : {{ comment.stars }}</strong>
               <figure>
-                <strong>Stars : {{ comment.stars }}</strong>
                 <blockquote class="blockquote">
                   {{ comment.body }}
                 </blockquote>

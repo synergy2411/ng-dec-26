@@ -14,7 +14,7 @@ import {
 export class Highlight {
   @Input() favColor!: string;
 
-  @HostBinding('style.backgroundColor') bgColor: string = 'lightblue';
+  @HostBinding('style.backgroundColor') bgColor: string = '';
 
   @HostListener('mouseenter')
   onMouseEnter() {

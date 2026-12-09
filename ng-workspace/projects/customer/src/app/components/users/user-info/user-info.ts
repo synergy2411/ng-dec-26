@@ -2,9 +2,11 @@ import { Component, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IUser } from '../../../model/user.model';
 import { Highlight } from '../../../demo/directive/highlight';
+import { HasRole } from '../../../demo/directive/has-role';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-user-info',
-  imports: [FormsModule, Highlight],
+  imports: [FormsModule, Highlight, HasRole, CommonModule],
   templateUrl: './user-info.html',
   styleUrl: './user-info.css',
 })

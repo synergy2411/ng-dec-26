@@ -1,10 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { CommonModule, NgClass } from '@angular/common';
 import { IComment } from '../../../model/comment.model';
 
 @Component({
   selector: 'app-comments',
-  imports: [NgClass, CommonModule],
+  imports: [CommonModule],
   templateUrl: './comments.html',
   styleUrl: './comments.css',
 })
