@@ -1,11 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
 import {
+  AbstractControl,
   FormBuilder,
   FormControl,
   FormGroup,
   ReactiveFormsModule,
+  ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { validate, ValidationError } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-register',
@@ -20,15 +23,32 @@ export class Register implements OnInit {
   ngOnInit(): void {
     this.registerForm = this.fb.group({
       username: new FormControl('', [Validators.required, Validators.email]),
-      password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+      password: new FormControl('', [
+        Validators.required,
+        Validators.minLength(6),
+        Register.hasExclamationMark,
+      ]),
+      cnfPassword: new FormControl('', [Validators.required, Validators.minLength(6)]),
     });
   }
 
   get username() {
     return this.registerForm.get('username') as FormControl;
   }
+  get password() {
+    return this.registerForm.get('password') as FormControl;
+  }
+  get cnfPassword() {
+    return this.registerForm.get('cnfPassword') as FormControl;
+  }
 
   submitForm() {
-    console.log(this.registerForm.value);
+    console.log(this.registerForm);
+  }
+
+  static hasExclamationMark(control: AbstractControl): ValidationErrors | null {
+    console.log('Control : ', control);
+    const exclamationAvailable = control.value.indexOf('!') >= 0;
+    return exclamationAvailable ? null : { exclamation: true };
   }
 }

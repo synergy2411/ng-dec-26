@@ -37,6 +37,30 @@
         <label for="password">Password</label>
       </div>
 
+      @if (password.invalid && (password.dirty || password.touched)) {
+        @if (password.hasError('required')) {
+          <p class="alert alert-danger">Password is mandatory field</p>
+        }
+        @if (password.hasError('minlength')) {
+          <p class="alert alert-danger">Password should be at least 6 characters long</p>
+        }
+        @if (password.hasError('exclamation')) {
+          <p class="alert alert-danger">Password must containe exclamation sign!</p>
+        }
+      }
+
+      <!-- confirm password -->
+      <div class="form-floating mb-3">
+        <input
+          type="password"
+          formControlName="cnfPassword"
+          class="form-control"
+          name="cnfPassword"
+          placeholder=""
+        />
+        <label for="cnfPassword">Confirm Password</label>
+      </div>
+
       <!-- button -->
       <div class="row">
         <div class="col">
