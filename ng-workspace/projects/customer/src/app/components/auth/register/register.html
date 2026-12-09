@@ -15,6 +15,15 @@
         <label for="username">Username</label>
       </div>
 
+      @if (username.invalid && (username.dirty || username.touched)) {
+        @if (username.hasError('required')) {
+          <p class="alert alert-danger">Username is mandatory field</p>
+        }
+        @if (username.hasError('email')) {
+          <p class="alert alert-danger">Username should be in proper email format</p>
+        }
+      }
+
       <!-- password -->
       <div class="form-floating mb-3">
         <input
@@ -32,7 +41,9 @@
       <div class="row">
         <div class="col">
           <div class="d-grid">
-            <button class="btn btn-success" type="submit">Register</button>
+            <button [disabled]="!registerForm.valid" class="btn btn-success" type="submit">
+              Register
+            </button>
           </div>
         </div>
         <div class="col">

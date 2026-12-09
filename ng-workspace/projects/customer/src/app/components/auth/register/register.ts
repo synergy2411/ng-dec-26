@@ -1,5 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 
 @Component({
   selector: 'app-register',
@@ -13,9 +19,13 @@ export class Register implements OnInit {
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
-      username: new FormControl(),
-      password: new FormControl(),
+      username: new FormControl('', [Validators.required, Validators.email]),
+      password: new FormControl('', [Validators.required, Validators.minLength(6)]),
     });
+  }
+
+  get username() {
+    return this.registerForm.get('username') as FormControl;
   }
 
   submitForm() {
