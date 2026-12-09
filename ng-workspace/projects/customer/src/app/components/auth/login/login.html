@@ -12,9 +12,19 @@
           name="email"
           placeholder=""
           ngModel
+          #email="ngModel"
         />
         <label for="email">Email</label>
       </div>
+
+      @if (email.invalid && (email.touched || email.dirty)) {
+        @if (email.hasError('required')) {
+          <p class="alert alert-danger">Email is mandatory field</p>
+        }
+        @if (email.hasError('email')) {
+          <p class="alert alert-danger">Email should be in proper format</p>
+        }
+      }
 
       <!-- password -->
       <div class="form-floating mb-3">
