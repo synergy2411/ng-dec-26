@@ -11,15 +11,14 @@ export class HasRole {
   elseTemplateRef: TemplateRef<unknown> | null = null;
 
   @Input() set appHasRole(role: string) {
-    console.log('ROLE : ', role);
     this.currentRole = role;
     this.updateView();
   }
 
   // Micro syntax
   @Input() set appHasRoleElse(elseTemplateRef: TemplateRef<unknown> | null) {
-    console.log('Inside Else', elseTemplateRef);
     this.elseTemplateRef = elseTemplateRef;
+    this.updateView();
   }
 
   updateView() {
@@ -29,10 +28,9 @@ export class HasRole {
       this.vcRef.createEmbeddedView(this.templateRef);
     } else {
       this.vcRef.clear();
-      // console.log('Else template Ref : ', this.elseTemplateRef);
-      // if (this.elseTemplateRef) {
-      //   this.vcRef.createEmbeddedView(this.elseTemplateRef);
-      // }
+      if (this.elseTemplateRef) {
+        this.vcRef.createEmbeddedView(this.elseTemplateRef);
+      }
     }
   }
 }

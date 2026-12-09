@@ -18,6 +18,6 @@
 <!-- <ng-content select="footer"></ng-content> -->
 <br />
 <br />
-<button *appHasRole="'ADMIN'" class="btn btn-sm btn-outline-danger">Delete</button>
+<button *appHasRole="'USER'; else notAdminTpl" class="btn btn-sm btn-outline-danger">Delete</button>
 
-<!-- <ng-template #notAdminTpl>User is NOT Admin.</ng-template> -->
+<ng-template #notAdminTpl>User is NOT Admin.</ng-template>
