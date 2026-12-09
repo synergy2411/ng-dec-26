@@ -81,10 +81,69 @@ Comp B - None
 
 ZoneJS
 
-### Signals : Writable, Computed, Effects
+### Signals :
+
+- Signal() - Writable
+- Computed - Read only; based upon the existing signals
+- Effects - function that gets executed everytime whenever the signal inside it changes the value
 
 ### Nested Component Communication
 
+- Parent to Child : input() + Property Binding
+- Child to Parent : output() + Event Binding
+
+### Content Projection
+
+- ng-content; select attribute
+
 ### Component Life Cycle
 
+- ngOnChanges
+- ngOnInit
+- ngDoCheck
+- ngAfterContentInit
+- ngAfterContentChecked
+- ngAfterViewInit
+- ngAfterViewChecked
+- ngOnDestroy
+
 ### Directives
+
+- Marker on the UI
+- Attribute : changes the appearence of the host
+  > ngStyle
+  > ngClass
+- Structural : change in the template
+
+  > ngIf / @if
+  > ngFor / @for
+  > ngSwitch / @switch
+
+- @HostBinding()
+- @HostListener()
+- ElementRef
+- Renderer2
+
+- ng g d path/to/directive
+
+### Atomic Design Principle
+
+- Atom : smallest unit; eg. button, input field
+- Molecule: combo of atoms; eg. search bar-> one input field with button
+- Organism: combo of molecule; eg. form
+- Template: combo of organism; eg. Main navigation Bar
+- Page : a complete page
+
+#### Custom Structural Directive
+
+- TemplateRef : <ng-template>
+- ViewContainerRef : placeholder for templates
+
+### Pipes
+
+### Forms
+
+- Template Driven
+- Reactive Form / Model Driven
+
+### RxJS

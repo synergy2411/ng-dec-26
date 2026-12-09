@@ -2,6 +2,8 @@
 // - Array : Ordered Collection (by index)
 // - Object : Unordered Collection
 
+const { Children } = require("react");
+
 // let friends = ["Monica", "Ross", "Rachel", "Chandler"];
 // let [f1, , f3, f4, f5] = friends;
 // console.log(f3); // ?
@@ -67,18 +69,18 @@ function promiseBuilder(ms) {
 // - then...catch
 // - async...await
 
-async function promiseConsumer() {
-  try {
-    const response = await promiseBuilder(1500);
-    console.log("Response : ", response);
-    const message = await response.message;
-    console.log("Message : ", message);
-  } catch (err) {
-    console.log("ERROR : ", err);
-  }
-}
+// async function promiseConsumer() {
+//   try {
+//     const response = await promiseBuilder(1500);
+//     console.log("Response : ", response);
+//     const message = await response.message;
+//     console.log("Message : ", message);
+//   } catch (err) {
+//     console.log("ERROR : ", err);
+//   }
+// }
 
-promiseConsumer();
+// promiseConsumer();
 
 // function promiseConsumer() {
 //   console.log("START");
@@ -95,3 +97,32 @@ promiseConsumer();
 // }
 
 // promiseConsumer();
+
+const user = {
+  name: "John",
+};
+
+user.name = "Jenny"; // Option 1
+
+console.log(user.name); // Jenny
+
+user = {
+  // Option 2
+  name: "Mary",
+};
+
+console.log(user.name);
+
+const username = "Monica";
+
+username = "Ross";
+
+console.log(username);
+
+const friends = ["Monica", "Ross", "Rachel"];
+
+friends.push("Joey"); // ?
+
+console.log(friends.length);
+
+friends = ["Monica", "Ross", "Rachel", "Joey"];
