@@ -8,3 +8,4 @@
 <h3>Percent Pipe : {{ product.marketShare | percent }}</h3>
 <h3>Countries : {{ product.availableCountries | slice: 2 : -1 }}</h3>
 <h3>Async Pipe :{{ promise | async }}</h3>
+<h3>Contact Number : {{ contactNumber | countryCode }}</h3>

@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { CountryCodePipe } from '../country-code-pipe';
 
 @Component({
   selector: 'app-pipe-demo',
-  imports: [CommonModule],
+  imports: [CommonModule, CountryCodePipe],
   templateUrl: './pipe-demo.html',
   styleUrl: './pipe-demo.css',
 })
@@ -20,4 +21,6 @@ export class PipeDemo {
   promise = new Promise((resolve, reject) => {
     setTimeout(() => resolve('Data from remote server arrived'), 3000);
   });
+
+  contactNumber = 9876543210;
 }
