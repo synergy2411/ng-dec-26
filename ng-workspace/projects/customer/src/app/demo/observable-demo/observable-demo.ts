@@ -39,7 +39,7 @@ export class ObservableDemo implements OnInit {
   unSub$!: Subscription;
 
   ngOnInit(): void {
-    this.fromEvent$.pipe(switchMap((ev) => this.interval$.pipe(take(3)))).subscribe(console.log);
+    // this.fromEvent$.pipe(switchMap((ev) => this.interval$.pipe(take(3)))).subscribe(console.log);
 
     // this.interval$
     //   .pipe(
