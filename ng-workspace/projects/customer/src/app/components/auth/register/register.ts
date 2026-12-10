@@ -30,7 +30,7 @@ export class Register implements OnInit {
         Register.hasExclamationMark,
       ]),
       cnfPassword: new FormControl('', [Validators.required, Validators.minLength(6)]),
-      hobbies: this.fb.array([new FormControl('')]),
+      hobbies: this.fb.array([new FormControl('', [Validators.required])]),
     });
   }
 
@@ -48,7 +48,7 @@ export class Register implements OnInit {
     return this.registerForm.get('hobbies') as FormArray;
   }
   addHobby() {
-    this.hobbies.push(new FormControl());
+    this.hobbies.push(new FormControl('', Validators.required));
   }
 
   removeHobby(index: number) {
