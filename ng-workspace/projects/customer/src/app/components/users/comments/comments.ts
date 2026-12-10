@@ -11,5 +11,5 @@ import { IComment } from '../../../model/comment.model';
 export class Comments {
   comments = input<IComment[]>();
 
-  tab = 1;
+  tab = 0;
 }

@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import {
   AbstractControl,
+  FormArray,
   FormBuilder,
   FormControl,
   FormGroup,
@@ -29,6 +30,7 @@ export class Register implements OnInit {
         Register.hasExclamationMark,
       ]),
       cnfPassword: new FormControl('', [Validators.required, Validators.minLength(6)]),
+      hobbies: this.fb.array([new FormControl('')]),
     });
   }
 
@@ -40,6 +42,17 @@ export class Register implements OnInit {
   }
   get cnfPassword() {
     return this.registerForm.get('cnfPassword') as FormControl;
+  }
+
+  get hobbies() {
+    return this.registerForm.get('hobbies') as FormArray;
+  }
+  addHobby() {
+    this.hobbies.push(new FormControl());
+  }
+
+  removeHobby(index: number) {
+    this.hobbies.removeAt(index);
   }
 
   submitForm() {

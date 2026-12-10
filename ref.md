@@ -138,12 +138,33 @@ ZoneJS
 
 - TemplateRef : <ng-template>
 - ViewContainerRef : placeholder for templates
+  > createEnbeddedView()
+  > clear()
 
-### Pipes
+### Pipes : format the UI
+
+- Built-in
+- Custom Pipes
 
 ### Forms
 
 - Template Driven
+  > ngForm Object
+  > ngModel
+  > HTML5 validation
 - Reactive Form / Model Driven
+  > FormControl, FormGroup, FormBuilder, FormArray
+  > Validation on models
+  > Angular Validators
+
+#### Form and Form Control - States and Classes
+
+- touched / untouched
+- dirty / pristine
+- valid / invalid
 
 ### RxJS
+
+- Sort Pipe
+- Comment Form
+- Confirm Password
