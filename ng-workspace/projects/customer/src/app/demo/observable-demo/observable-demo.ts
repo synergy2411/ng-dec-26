@@ -1,5 +1,26 @@
 import { Component, OnInit } from '@angular/core';
-import { from, fromEvent, interval, of, Subscription, timer } from 'rxjs';
+import {
+  AsyncSubject,
+  BehaviorSubject,
+  concatMap,
+  filter,
+  from,
+  fromEvent,
+  interval,
+  map,
+  merge,
+  mergeMap,
+  of,
+  ReplaySubject,
+  skip,
+  Subject,
+  Subscription,
+  switchMap,
+  take,
+  takeUntil,
+  tap,
+  timer,
+} from 'rxjs';
 
 @Component({
   selector: 'app-observable-demo',
@@ -18,20 +39,57 @@ export class ObservableDemo implements OnInit {
   unSub$!: Subscription;
 
   ngOnInit(): void {
-    this.fromEvent$.subscribe(console.log);
+    this.fromEvent$.pipe(switchMap((ev) => this.interval$.pipe(take(3)))).subscribe(console.log);
+
+    // this.interval$
+    //   .pipe(
+    //     // takeUntil(this.fromEvent$)
+    //     // switchMap(() => this.of$),
+    //     // mergeMap(() => this.of$),
+    //     concatMap(() => this.of$),
+    //   )
+    //   .subscribe((data) => console.log('Taking till From event:', data));
   }
 
   onSubscribe() {
-    this.of$.subscribe(console.log);
-    this.from$.subscribe((data) => console.log('Friend : ', data));
+    // Subject
+    // let subject = new BehaviorSubject(99);
+    // let subject = new ReplaySubject(2);
+    let subject = new AsyncSubject();
 
-    this.unSub$ = this.interval$.subscribe({
-      next: (data) => {
-        console.log(data);
-      },
-      error: (err) => console.log(err),
-      complete: () => console.log('[COMPLETED]'),
-    });
+    subject.subscribe((data) => console.log('Subs 1 : ', data));
+
+    subject.next(101);
+    subject.next(102);
+    subject.next(103);
+
+    subject.subscribe((data) => console.log('Subs 2 : ', data));
+
+    subject.next(104);
+    subject.next(105);
+
+    subject.complete();
+
+    // merge(this.from$, this.of$).subscribe((data) => console.log('Merged Data : ', data));
+
+    // this.of$.subscribe(console.log);
+    // this.from$.subscribe((data) => console.log('Friend : ', data));
+
+    // this.unSub$ = this.interval$
+    //   .pipe(
+    //     tap((v) => console.log('[TAP]', v)),
+    //     skip(2),
+    //     filter((value) => value % 2 == 0),
+    //     map((value) => value * 2),
+    //     take(3),
+    //   )
+    //   .subscribe({
+    //     next: (data) => {
+    //       console.log('Double Value : ', data);
+    //     },
+    //     error: (err) => console.log(err),
+    //     complete: () => console.log('[COMPLETED]'),
+    //   });
   }
 
   onUnsubscribe() {
