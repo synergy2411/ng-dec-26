@@ -1,8 +1,19 @@
 <div class="container">
   <h2 class="text-center mb-3">My Todos</h2>
 
+  <div class="row mb-4">
+    <div class="offset-2 col-6">
+      <input type="text" class="form-control" [(ngModel)]="todoTitle" />
+    </div>
+    <div class="col-2">
+      <div class="d-grid">
+        <button class="btn btn-dark" (click)="onAddTodo()">Add</button>
+      </div>
+    </div>
+  </div>
+
   <div class="row">
-    @for (todo of todoCollection; track $index) {
+    @for (todo of todoCollection(); track $index) {
       <div class="col-4 mb-3">
         <div class="card">
           <div class="card-header">

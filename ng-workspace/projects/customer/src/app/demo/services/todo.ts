@@ -16,7 +16,18 @@ export class TodoService {
 
   fetch(id: number) {}
 
-  create(todo: ITodo) {}
+  create(todoTitle: string) {
+    const todo: ITodo = {
+      title: todoTitle,
+      status: 'pending',
+    };
+
+    return this.httpClient.post<ITodo>(`${this.baseUrl}/todos`, todo, {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+  }
 
   delete(id: number) {}
 }
