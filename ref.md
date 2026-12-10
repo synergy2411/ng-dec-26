@@ -156,6 +156,7 @@ ZoneJS
   > FormControl, FormGroup, FormBuilder, FormArray
   > Validation on models
   > Angular Validators
+- Signal Form : v21
 
 #### Form and Form Control - States and Classes
 
@@ -165,6 +166,49 @@ ZoneJS
 
 ### RxJS
 
-- Sort Pipe
-- Comment Form
-- Confirm Password
+#### Promises
+
+- Always asynchronous
+- One shot
+- Eagerly executed
+- Can not be cancelled
+- Does not support any operators
+
+#### Observables
+
+- unicasted : single execution path
+- Cold (by default)
+- both sync and async
+- are series of event
+- Lazily executed
+- are cancelable
+- Powerful operators
+
+#### Subjects :
+
+- multi-casted: Multiple subscribers gets latest value
+- Hot Observables
+- Both Observable as well as Observer
+
+##### Types of Subject
+
+- BehaviourSubject : starts with seed value / last emitted value
+- ReplaySubject : replays last 'n' emission
+- AsyncSubject : supply last emitted value upon completion
+
+### Services
+
+#### DI Modifiers
+
+- SkipSelf : dont search injector token in self component
+- Host : only search injector token till the parent component
+- Optional : Dependency is optional; does not throw Null injector error if token is NOT found in the hierarchy
+- Self : only search the self componet for injector token
+
+### HTTP Calls
+
+#### JSON Server Installation
+
+> [sudo] npm install json-server@0.17.4 -g
+> json-server -v
+> json-server --watch db.json

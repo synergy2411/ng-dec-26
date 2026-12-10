@@ -1,0 +1,34 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "title": "buy new jeans",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "title": "pot the plants",
+      "status": "completed"
+    },
+    {
+      "id": 3,
+      "title": "renew car insurance",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "title": "buy some grocery",
+      "status": "complete"
+    },
+    {
+      "title": "More ITem to buy",
+      "status": "pending",
+      "id": 5
+    },
+    {
+      "title": "Polish shoes",
+      "status": "pending",
+      "id": 6
+    }
+  ]
+}
