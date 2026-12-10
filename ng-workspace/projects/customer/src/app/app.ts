@@ -7,13 +7,26 @@ import { Login } from './components/auth/login/login';
 import { Register } from './components/auth/register/register';
 import { CompA } from './demo/services/comp-a/comp-a';
 import { CompB } from './demo/services/comp-b/comp-b';
+import { Counter } from './demo/services/counter';
+import { ObservableDemo } from './demo/observable-demo/observable-demo';
 
 @Component({
   selector: 'app-root',
-  imports: [CompA, CompB, Users, FormsModule, CommonModule, PipeDemo, Login, Register],
+  imports: [
+    ObservableDemo,
+    CompA,
+    CompB,
+    Users,
+    FormsModule,
+    CommonModule,
+    PipeDemo,
+    Login,
+    Register,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation : ViewEncapsulation.None
+  // providers: [Counter],
 })
 export class App {
   title = 'The Customer App';

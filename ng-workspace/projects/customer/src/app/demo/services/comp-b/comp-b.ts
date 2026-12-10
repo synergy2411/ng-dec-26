@@ -6,6 +6,7 @@ import { Counter } from '../counter';
   imports: [],
   templateUrl: './comp-b.html',
   styleUrl: './comp-b.css',
+  // providers: [Counter],
 })
 export class CompB {
   readonly counterService = inject(Counter);
