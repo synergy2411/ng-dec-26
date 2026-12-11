@@ -18,3 +18,31 @@
   z-index: 70;
   padding: 24px;
 }
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(root) {
+  animation: 250ms both ease-out fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 250ms both ease-in fade-in;
+}
