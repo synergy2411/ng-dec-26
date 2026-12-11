@@ -212,3 +212,26 @@ ZoneJS
 > [sudo] npm install json-server@0.17.4 -g
 > json-server -v
 > json-server --watch db.json
+
+## Interceptors
+
+- ng generate interceptor interceptors/logger --project=customer
+
+## Routing & SPA
+
+## Signal Form
+
+- Courses Service : get and post courses
+- Courses Component : display all courses
+- CourseDetail Component : display the course details
+
+{
+"id": "c001",
+"title": "Awesome Angular",
+"duration": 40
+},
+{
+"id": "c002",
+"title": "Refresh React",
+"duration": 32
+}

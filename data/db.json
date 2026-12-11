@@ -29,6 +29,23 @@
       "title": "Polish shoes",
       "status": "pending",
       "id": 6
+    },
+    {
+      "title": "New item",
+      "status": "pending",
+      "id": 7
+    }
+  ],
+  "courses": [
+    {
+      "id": "c001",
+      "title": "Awesome Angular",
+      "duration": 40
+    },
+    {
+      "id": "c002",
+      "title": "Refresh React",
+      "duration": 32
     }
   ]
 }
