@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth-service';
 
 @Component({
   selector: 'app-login',
@@ -11,8 +12,11 @@ import { Router } from '@angular/router';
 })
 export class Login {
   router = inject(Router);
+  authService = inject(AuthService);
+
   submitForm(loginForm: NgForm) {
     console.log(loginForm.value);
-    this.router.navigate(['/users']);
+    // this.router.navigate(['/users']);
+    this.authService.onUserLogin(loginForm.value.email, loginForm.value.password);
   }
 }

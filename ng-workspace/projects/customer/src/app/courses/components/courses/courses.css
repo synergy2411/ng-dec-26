@@ -1,5 +1,5 @@
 .clickable {
-  animation: 500ms all ease-in;
+  transition: 500ms all ease-in;
 }
 
 .clickable:hover {
