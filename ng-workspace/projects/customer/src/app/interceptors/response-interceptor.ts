@@ -1,4 +1,4 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, count, delay, of, retry, tap, throwError, timer } from 'rxjs';
 
 export const responseInterceptor: HttpInterceptorFn = (req, next) => {
@@ -6,9 +6,12 @@ export const responseInterceptor: HttpInterceptorFn = (req, next) => {
     tap((value) => console.log('[INTERCEPTOR] Response : ', value)),
     retry({
       count: 5,
-      delay: (_, retryCount: number) => {
-        const backOffMs = Math.pow(2, retryCount - 1) * 1000;
-        return timer(backOffMs);
+      delay: (error: HttpErrorResponse, retryCount: number) => {
+        if (error.status === 0 || error.status >= 500) {
+          const backOffMs = Math.pow(2, retryCount - 1) * 1000;
+          return timer(backOffMs);
+        }
+        return throwError(() => of(error));
       },
     }),
     catchError((err) => {
