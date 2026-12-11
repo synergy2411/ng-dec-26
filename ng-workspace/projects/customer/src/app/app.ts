@@ -1,29 +1,10 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Login } from './components/auth/login/login';
-import { Register } from './components/auth/register/register';
-import { Users } from './components/users/users';
-import { ObservableDemo } from './demo/observable-demo/observable-demo';
-import { PipeDemo } from './demo/pipe/pipe-demo/pipe-demo';
-import { CompA } from './demo/services/comp-a/comp-a';
-import { CompB } from './demo/services/comp-b/comp-b';
-import { Todo } from './demo/services/todo/todo';
+import { MainNavigation } from './layout/main-navigation/main-navigation';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    ObservableDemo,
-    Todo,
-    CompA,
-    CompB,
-    Users,
-    FormsModule,
-    CommonModule,
-    PipeDemo,
-    Login,
-    Register,
-  ],
+  imports: [MainNavigation, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
   // encapsulation : ViewEncapsulation.None
