@@ -3,6 +3,8 @@ import { Login } from './components/auth/login/login';
 import { Register } from './components/auth/register/register';
 import { Users } from './components/users/users';
 import { Todo } from './demo/services/todo/todo';
+import { Courses } from './courses/components/courses/courses';
+import { CourseDetail } from './courses/components/courses/course-detail/course-detail';
 
 export const routes: Routes = [
   {
@@ -25,6 +27,16 @@ export const routes: Routes = [
   {
     path: 'todos', // http://localhost:4200/register
     component: Todo,
+  },
+  {
+    path: 'courses', // http://localhost:4200/courses
+    component: Courses,
+    children: [
+      {
+        path: ':courseId', // http://localhost:4200/courses/c003
+        component: CourseDetail,
+      },
+    ],
   },
   {
     path: '**', // http://localhost:4200/nowhere
