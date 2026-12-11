@@ -64,4 +64,8 @@ export class Register implements OnInit {
     const exclamationAvailable = control.value.indexOf('!') >= 0;
     return exclamationAvailable ? null : { exclamation: true };
   }
+
+  shouldExit() {
+    return confirm('Are you sure to exit from here?');
+  }
 }
